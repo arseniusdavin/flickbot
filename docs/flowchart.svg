@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 880" font-family="-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="ar" markerWidth="9" markerHeight="9" refX="7.5" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L7.5,3 L0,6 Z" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1200" height="880" fill="#ffffff"/>
+  <text x="40" y="34" font-size="22" font-weight="700" fill="#0f172a">FlickBot — Control Logic Flowchart</text>
+  <text x="40" y="53" font-size="13" fill="#64748b">The laptop proposes a command from occupancy; the ESP32 reads Blynk first and decides whether to follow it.</text>
+
+  <!-- ===== LANES ===== -->
+  <rect x="30" y="70" width="530" height="735" rx="12" fill="#f5f9ff" stroke="#bfdbfe" stroke-width="1.5"/>
+  <rect x="30" y="70" width="530" height="38" rx="12" fill="#2563eb"/>
+  <text x="295" y="95" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">LAPTOP — occupancy logic</text>
+
+  <rect x="600" y="70" width="580" height="735" rx="12" fill="#f1fdf8" stroke="#a7f3d0" stroke-width="1.5"/>
+  <rect x="600" y="70" width="580" height="38" rx="12" fill="#059669"/>
+  <text x="890" y="95" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">ESP32 — final decision (reads Blynk first)</text>
+
+  <!-- ================= LAPTOP ================= -->
+  <rect x="125" y="110" width="150" height="40" rx="20" fill="#f1f5f9" stroke="#475569" stroke-width="2.5"/>
+  <text x="200" y="136" font-size="15" font-weight="700" fill="#334155" text-anchor="middle">START</text>
+  <line x1="200" y1="150" x2="200" y2="184" stroke="#475569" stroke-width="2" marker-end="url(#ar)"/>
+
+  <rect x="65" y="186" width="270" height="58" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5"/>
+  <text x="200" y="210" font-size="14" fill="#0f172a" text-anchor="middle">Capture webcam frame</text>
+  <text x="200" y="229" font-size="14" fill="#0f172a" text-anchor="middle">→ count people</text>
+  <line x1="200" y1="244" x2="200" y2="274" stroke="#475569" stroke-width="2" marker-end="url(#ar)"/>
+
+  <polygon points="200,276 300,336 200,396 100,336" fill="#fffbeb" stroke="#d97706" stroke-width="2.5"/>
+  <text x="200" y="331" font-size="13.5" fill="#0f172a" text-anchor="middle">Anyone in</text>
+  <text x="200" y="349" font-size="13.5" fill="#0f172a" text-anchor="middle">the room ?</text>
+  <line x1="300" y1="336" x2="345" y2="336" stroke="#475569" stroke-width="2" marker-end="url(#ar)"/>
+  <text x="312" y="328" font-size="12" font-weight="700" fill="#059669">YES</text>
+  <line x1="200" y1="396" x2="200" y2="430" stroke="#475569" stroke-width="2" marker-end="url(#ar)"/>
+  <text x="213" y="418" font-size="12" font-weight="700" fill="#dc2626">NO</text>
+
+  <rect x="350" y="312" width="150" height="48" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5"/>
+  <text x="425" y="341" font-size="14" fill="#0f172a" text-anchor="middle">Command = ON</text>
+
+  <polygon points="200,432 305,496 200,560 95,496" fill="#fffbeb" stroke="#d97706" stroke-width="2.5"/>
+  <text x="200" y="491" font-size="13.5" fill="#0f172a" text-anchor="middle">Room empty</text>
+  <text x="200" y="509" font-size="13.5" fill="#0f172a" text-anchor="middle">≥ 2 min ?</text>
+  <line x1="305" y1="496" x2="345" y2="496" stroke="#475569" stroke-width="2" marker-end="url(#ar)"/>
+  <text x="312" y="488" font-size="12" font-weight="700" fill="#059669">YES</text>
+  <line x1="200" y1="560" x2="200" y2="596" stroke="#475569" stroke-width="2" marker-end="url(#ar)"/>
+  <text x="213" y="582" font-size="12" font-weight="700" fill="#dc2626">NO</text>
+
+  <rect x="350" y="472" width="150" height="48" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5"/>
+  <text x="425" y="501" font-size="14" fill="#0f172a" text-anchor="middle">Command = OFF</text>
+
+  <rect x="125" y="598" width="150" height="48" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5"/>
+  <text x="200" y="627" font-size="14" fill="#0f172a" text-anchor="middle">Command = ON</text>
+
+  <!-- merge into Send -->
+  <line x1="500" y1="336" x2="530" y2="336" stroke="#475569" stroke-width="2"/>
+  <line x1="500" y1="496" x2="530" y2="496" stroke="#475569" stroke-width="2"/>
+  <line x1="530" y1="336" x2="530" y2="690" stroke="#475569" stroke-width="2"/>
+  <line x1="530" y1="690" x2="270" y2="690" stroke="#475569" stroke-width="2"/>
+  <line x1="270" y1="690" x2="270" y2="699" stroke="#475569" stroke-width="2" marker-end="url(#ar)"/>
+  <line x1="200" y1="646" x2="200" y2="699" stroke="#475569" stroke-width="2" marker-end="url(#ar)"/>
+
+  <rect x="150" y="701" width="240" height="56" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2.5"/>
+  <text x="270" y="724" font-size="14" fill="#0f172a" text-anchor="middle">Send command (ON/OFF)</text>
+  <text x="270" y="743" font-size="14" fill="#0f172a" text-anchor="middle">to ESP32</text>
+
+  <!-- laptop loop -->
+  <polyline points="270,757 270,786 48,786 48,215 62,215" fill="none" stroke="#475569" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#ar)"/>
+  <text x="40" y="480" font-size="11" fill="#64748b" text-anchor="middle" transform="rotate(-90 40 480)">repeat continuously</text>
+
+  <!-- ===== cross arrow ===== -->
+  <polyline points="390,720 575,720 575,496 686,496" fill="none" stroke="#7c3aed" stroke-width="2.5" marker-end="url(#ar)"/>
+  <text x="566" y="612" font-size="12" font-weight="700" fill="#7c3aed" text-anchor="middle" transform="rotate(-90 566 612)">command (ON / OFF)</text>
+
+  <!-- ================= ESP32 ================= -->
+  <rect x="725" y="110" width="150" height="40" rx="20" fill="#f1f5f9" stroke="#475569" stroke-width="2.5"/>
+  <text x="800" y="136" font-size="15" font-weight="700" fill="#334155" text-anchor="middle">START</text>
+  <line x1="800" y1="150" x2="800" y2="184" stroke="#475569" stroke-width="2" marker-end="url(#ar)"/>
+
+  <rect x="655" y="186" width="290" height="54" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5"/>
+  <text x="800" y="218" font-size="14" font-weight="600" fill="#0f172a" text-anchor="middle">Read Blynk app state</text>
+  <line x1="800" y1="240" x2="800" y2="272" stroke="#475569" stroke-width="2" marker-end="url(#ar)"/>
+
+  <polygon points="800,274 910,336 800,398 690,336" fill="#fffbeb" stroke="#d97706" stroke-width="2.5"/>
+  <text x="800" y="331" font-size="13.5" fill="#0f172a" text-anchor="middle">Blynk override</text>
+  <text x="800" y="349" font-size="13.5" fill="#0f172a" text-anchor="middle">= ON ?</text>
+  <line x1="910" y1="336" x2="950" y2="336" stroke="#475569" stroke-width="2" marker-end="url(#ar)"/>
+  <text x="920" y="328" font-size="12" font-weight="700" fill="#059669">YES</text>
+  <line x1="800" y1="398" x2="800" y2="432" stroke="#475569" stroke-width="2" marker-end="url(#ar)"/>
+  <text x="813" y="420" font-size="12" font-weight="700" fill="#dc2626">NO</text>
+
+  <rect x="952" y="309" width="146" height="54" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="2.5"/>
+  <text x="1025" y="332" font-size="13" fill="#0f172a" text-anchor="middle">Device ON</text>
+  <text x="1025" y="350" font-size="11.5" fill="#047857" text-anchor="middle">(ignore Laptop)</text>
+
+  <polygon points="800,432 910,496 800,560 690,496" fill="#fffbeb" stroke="#d97706" stroke-width="2.5"/>
+  <text x="800" y="491" font-size="13.5" fill="#0f172a" text-anchor="middle">Laptop command</text>
+  <text x="800" y="509" font-size="13.5" fill="#0f172a" text-anchor="middle">= ON ?</text>
+  <line x1="910" y1="496" x2="950" y2="496" stroke="#475569" stroke-width="2" marker-end="url(#ar)"/>
+  <text x="920" y="488" font-size="12" font-weight="700" fill="#059669">YES</text>
+  <line x1="800" y1="560" x2="800" y2="596" stroke="#475569" stroke-width="2" marker-end="url(#ar)"/>
+  <text x="813" y="582" font-size="12" font-weight="700" fill="#dc2626">NO</text>
+
+  <rect x="952" y="469" width="146" height="54" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="2.5"/>
+  <text x="1025" y="502" font-size="13" fill="#0f172a" text-anchor="middle">Device ON</text>
+
+  <rect x="715" y="598" width="170" height="50" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="2.5"/>
+  <text x="800" y="629" font-size="14" font-weight="600" fill="#0f172a" text-anchor="middle">Device OFF</text>
+  <line x1="800" y1="648" x2="800" y2="699" stroke="#475569" stroke-width="2" marker-end="url(#ar)"/>
+
+  <!-- ESP32 merge -->
+  <line x1="1098" y1="336" x2="1130" y2="336" stroke="#475569" stroke-width="2"/>
+  <line x1="1098" y1="496" x2="1130" y2="496" stroke="#475569" stroke-width="2"/>
+  <line x1="1130" y1="336" x2="1130" y2="728" stroke="#475569" stroke-width="2"/>
+  <line x1="1130" y1="728" x2="937" y2="728" stroke="#475569" stroke-width="2" marker-end="url(#ar)"/>
+
+  <rect x="665" y="701" width="270" height="56" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2.5"/>
+  <text x="800" y="724" font-size="14" fill="#0f172a" text-anchor="middle">Drive servos</text>
+  <text x="800" y="743" font-size="14" fill="#0f172a" text-anchor="middle">→ flip the switch</text>
+
+  <!-- ESP32 loop -->
+  <polyline points="800,757 800,786 1162,786 1162,213 948,213" fill="none" stroke="#475569" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#ar)"/>
+  <text x="1174" y="480" font-size="11" fill="#64748b" text-anchor="middle" transform="rotate(-90 1174 480)">repeat continuously</text>
+
+  <!-- legend -->
+  <rect x="40" y="846" width="18" height="14" rx="3" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+  <text x="64" y="858" font-size="12" fill="#334155">Decision</text>
+  <rect x="150" y="846" width="18" height="14" rx="3" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+  <text x="174" y="858" font-size="12" fill="#334155">Process</text>
+  <rect x="255" y="846" width="18" height="14" rx="3" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+  <text x="279" y="858" font-size="12" fill="#334155">Device ON</text>
+  <rect x="375" y="846" width="18" height="14" rx="3" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+  <text x="399" y="858" font-size="12" fill="#334155">Device OFF</text>
+  <rect x="495" y="846" width="18" height="14" rx="3" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+  <text x="519" y="858" font-size="12" fill="#334155">Send / output</text>
+</svg>
