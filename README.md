@@ -50,9 +50,9 @@ Libraries: **Blynk**, **ESP32Servo**.
 
 Copy `secrets.example.h` to `secrets.h` and fill in your Blynk template ID, Blynk token and WiFi details. Git ignores `secrets.h`.
 
-## Status
+## AI help
 
-I cleaned up the code for this repo. This version compiles, but it has not been tested on the real hardware since then.
+I wrote this project with help from AI.
 
 ## License
 
